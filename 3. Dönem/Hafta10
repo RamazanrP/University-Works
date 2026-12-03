@@ -1,0 +1,59 @@
+package nyp09c;
+@SuppressWarnings("serial")
+public class ImpossibleInfo extends RuntimeException {
+    /*Runtime Exception UNCHECKED  Exception'dır.
+    Yani derleyici: Bu hata, runtime'da ortaya çıkabilir. try-catch yazmaya ZORLAMAM diyor
+    throws keyword ü yok. Hata olursa direkt kod crash olur*/
+	public ImpossibleInfo( String errorMessage ) { 
+		super(errorMessage); // Üst sınıfa mesajı ilet ki e.getMessage() dolu gelsin!
+	}
+}
+// =================//
+package nyp09;
+import java.io.IOException;
+@SuppressWarnings("serial")
+public class ImpossibleInfo extends IOException {
+    // Burada ise Checked Exception var. Try-catch ve throws'u senin için ZOURNLU TUTAR.
+	public ImpossibleInfo( String errorMessage ) { 
+		super(errorMessage); 
+	}
+}
+// ===================== Throws =============//
+/*Hata Fırlatırken (throw vs throws Farkı):
+
+İçeride hatayı oluşturup fırlatırken tekil (s yok) ve new ile kullanılır:
+
+Metot imzasında "bu metot dışarıya hata fırlatabilir" diye uyarırken çoğul (s var) ve süslü parantezden önce yazılır: 
+public void setName( String isim ) throws ImpossibleInfo  {  "Su Ak"
+		if( isim.length() < 5 )
+			throw new ImpossibleInfo("isim cok kisa " + isim );
+		this.name = isim;
+	}*/package nyp09;
+
+import java.util.*;
+
+public class TestExceptions {
+
+	public static void main(String[] args) {
+		Scanner in = new Scanner(System.in);
+		try {
+			System.out.print("Enter person's name: ");
+			String name = in.nextLine();
+			Person insan = new Person(name);
+			System.out.print("Enter age: ");
+			int age = in.nextInt();
+			insan.setAge(age);
+			System.out.println(insan);
+		} 
+		catch (ImpossibleInfo e) { // 1'den fazla catch olabilir tmm ama özelden genele olmalı, yoksa hata alınır
+			//System.out.println(e.toString());
+			e.printStackTrace();
+		}
+		finally { // exit(1) demediğin sürece buraya kesin gircek
+			in.close();
+		}
+	}
+
+}
+
+// Checked Exception için Örnek Main Kodumuz // 
