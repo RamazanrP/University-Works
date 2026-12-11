@@ -1,0 +1,95 @@
+// En önemliyi en sona bırakalım :)
+package nyp14b;
+public class AccountDepositer implements Runnable { // JAVA.LANG'DEN GELİR. Import gerekmez
+    // Thread için Runnable kullanıyoruz
+	private Account account;
+	private double amount;
+	public AccountDepositer(Account account, double amount) {
+		this.account = account; this.amount = amount;
+	}
+	public void run() { // run() da THROWS kullanılmaz
+		account.deposit(amount);
+	}
+}
+
+// ========= PACKAGE'DAKİ FARKLI BİR BAŞLIK ========== //
+
+package nyp14b;
+public class AccountWithdrawer implements Runnable {
+	private Account account;
+	private double amount;
+	public AccountWithdrawer(Account account, double amount) {
+		this.account = account; this.amount = amount;
+	}
+	public void run() {
+		account.withdraw(amount);
+	}
+}
+
+// ========= PACKAGE'DAKİ FARKLI BİR BAŞLIK ========== //
+
+package nyp14b;
+import java.util.concurrent.*; // Burada import ŞART
+public class BankSimulation {
+	public static void main(String[] args) {
+		Account anAccount = new Account(0);
+		System.out.println("Before: "+anAccount.getBalance());
+		ExecutorService executor = Executors.newCachedThreadPool( );
+		for( int i = 0; i < 100; i++ ) {
+		    AccountDepositer task=new AccountDepositer(anAccount,1);
+		    executor.execute(task);
+		}
+		for( int i = 0; i < 50; i++ ) {
+		    AccountWithdrawer task=new AccountWithdrawer(anAccount,1);
+		    executor.execute(task);
+
+		}
+		executor.shutdown();
+		while( !executor.isTerminated() );
+		System.out.println("After: "+anAccount.getBalance());
+	}
+}
+
+// ========= PACKAGE'DAKİ FARKLI BİR BAŞLIK ========== //
+
+package nyp14b;
+import java.util.concurrent.*;
+public class BankSimulationV2 {
+	public static void main(String[] args) {
+		Account anAccount = new Account(1000);
+		System.out.println("Before: "+anAccount.getBalance());
+		ExecutorService executor = Executors.newCachedThreadPool( );
+		AccountWithdrawer task=new AccountWithdrawer(anAccount,100);
+		executor.execute(task);
+		AccountWithdrawer task2=new AccountWithdrawer(anAccount,50);
+		executor.execute(task2);
+		executor.shutdown();
+		while( !executor.isTerminated() );
+		System.out.println("After: "+anAccount.getBalance());
+	}
+}
+
+// ========= PACKAGE'DAKİ FARKLI BİR BAŞLIK ========== //
+package nyp14b;
+public class Account {
+	private double balance; // Ortak değer balance'ı değiştiren tüm methodlar synchronized olmalı
+	public Account(double balance) { this.balance = balance; }
+	public double getBalance() { return balance; }
+	public /*synchronized*/ void withdraw( double amt ){ 
+        // synchronized, bir thread bu methodlara girince kilide alır, bitene kadar bırakmaz
+        // Kesin güven kazanılır ama hızdan kayıp verir
+		double curBal = getBalance();
+		possibleDelay( );
+		balance = curBal - amt;
+	}
+	public /*synchronized*/ void deposit( double amt ){  
+		double curBal = getBalance();
+		possibleDelay( );
+		balance = curBal + amt;
+	}
+	private void possibleDelay( ) {
+		try { Thread.sleep(5); } // yarış durumunu garantilemek için koyulmuş gecikme
+        // sleep() checked exception fırlattığı için try-catch zorunludur.
+		catch (InterruptedException e) { e.printStackTrace(); }
+	}
+}

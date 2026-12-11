@@ -1,0 +1,39 @@
+package nyp13c;
+public class Person {
+	private String name;
+	private Employee employee;
+	public Person(String name) { this.name = name; }
+	public void enlist( int salary ) { // Employee yaratmak için enlist kullanıyor
+		employee = new Employee( salary ); }
+	public String toString( ) {
+		String mesaj = name;
+		if( employee != null )
+			mesaj += " " + employee.getSalary( );
+		return mesaj;
+	}
+//	@SuppressWarnings("unused")
+	private class Employee { // OOP Mantığına en uygunu. Private, dışardan görülmeyen
+		private int salary;
+		public Employee( int salary ) { this.salary = salary; }
+		public int getSalary() { return salary; }
+		@SuppressWarnings("unused")
+		public void setSalary(int salary) { this.salary = salary; }
+	}
+}
+
+// ========= PACKAGE'DAKİ FARKLI BİR DOSYA ========== //
+
+package nyp13c;
+public class TestInnerClassViaOuterClass {
+	public static void main(String[] args) {
+		Person[] staff = new Person[3];
+		staff[0] = new Person( "Polat Alemdar" );
+		staff[0].enlist( 10000 ); // kisi.new Employee GİTTİ
+		staff[1] = new Person( "Memati Ba�" );
+		staff[1].enlist( 7000 );
+		staff[2] = new Person( "Abd�lhey �oban" );
+		staff[2].enlist( 5000 );
+		for( Person insan: staff )
+			System.out.println( insan );
+	}
+}

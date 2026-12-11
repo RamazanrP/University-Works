@@ -1,0 +1,117 @@
+package nyp14a;
+
+public class Match {
+	public static void main(String[] args) {
+		Thread aThread;
+        // 4 ü de bağımsız olduğu için Multithreading özelliği gösterir
+		aThread = new Thread( new SoccerFan("G.S.", "Rulez!") );
+		aThread.start( ); // run() methodu start() diyince eş zamanlı çalışır
+		aThread = new Thread( new SoccerFan("G.S.", "is the champ!") );
+		aThread.start( );
+		aThread = new Thread( new SoccerFan("F.B.", "is no.1!") );
+		aThread.start( );
+		aThread = new Thread( new SoccerFan("F.B.", "is the best!") );
+		aThread.start( );
+	}
+
+}
+// ========= PACKAGE'DAKİ FARKLI BİR DOSYA ========== //
+package nyp14a;
+
+public class MatchV2 {
+	public static void main(String[] args) {
+		Thread aThread;
+        // run() normal method gibidir. SIRAYLA çalışır satırlar
+		aThread = new Thread( new SoccerFan("G.S.", "Rulez!") );
+		aThread.run(); // Yeni bir parçacık OLUŞMADI
+		aThread = new Thread( new SoccerFan("G.S.", "is the champ!") );
+		aThread.run( );
+		aThread = new Thread( new SoccerFan("F.B.", "is no.1!") );
+		aThread.run( );
+		aThread = new Thread( new SoccerFan("F.B.", "is the best!") );
+		aThread.run( );
+/*		aThread = new Thread( new Refree("calm down") );
+		aThread.start();*/
+
+	}
+
+}
+// ========= PACKAGE'DAKİ FARKLI BİR DOSYA ========== //
+package nyp14a;
+
+public class MatchV3 {
+	public static void main(String[] args) {
+        // Thread bile açmıyor aq normal method bu 
+		SoccerFan fan1 = new SoccerFan("G.S.", "Rulez!");
+		fan1.run();
+		SoccerFan fan2 = new SoccerFan("G.S.", "is the champ!");
+		fan2.run();
+		SoccerFan fan3 = new SoccerFan("F.B.", "Rulez!");
+		fan3.run();
+		SoccerFan fan4 = new SoccerFan("F.B.", "Rulez!!!!");
+		fan4.run();
+	}
+}
+// ========= PACKAGE'DAKİ FARKLI BİR DOSYA ========== //
+package nyp14a;
+
+public class MatchV4 {
+	public static void main(String[] args) {
+		Thread aThread, bThread, cThread, dThread;
+		// MatchV1 ile farkı yok. Thread zaten farklı değişkene ihtiyaç duydurmaz.
+		// Nyese gene de Multithreading
+		aThread = new Thread( new SoccerFan("G.S.", "Rulez!") );
+		aThread.start( );
+		bThread = new Thread( new SoccerFan("G.S.", "is the champ!") );
+		bThread.start( );
+		cThread = new Thread( new SoccerFan("F.B.", "is no.1!") );
+		cThread.start( );
+		dThread = new Thread( new SoccerFan("F.B.", "is the best!") );
+		dThread.start( );
+	}
+}
+// ========= PACKAGE'DAKİ FARKLI BİR DOSYA ========== //
+package nyp14a;
+
+public class MatchWithoutTempThread {
+	public static void main(String[] args) {
+		// Geçici değişken tutmadan tek satırda Multithreading
+		(new Thread( new SoccerFan("G.S.", "Rulez!"))).start();
+		(new Thread( new SoccerFan("G.S.", "is the champ!"))).start();
+		(new Thread( new SoccerFan("F.B.", "Rulez!"))).start();
+		(new Thread( new SoccerFan("F.B.", "is the champ!"))).start();
+
+	}
+
+}
+// =================================================== //
+// ========= PACKAGE'DAKİ FARKLI BİR BAŞLIK ========== //
+// =================================================== //
+
+import java.util.concurrent.*; // pool kullanmka için
+public class MatchWithPool {
+	public static void main(String[] args) {
+		long begin = System.currentTimeMillis();
+		ExecutorService pool = Executors.newCachedThreadPool();
+		/*ExecutorService pool = Executors.newFixedThreadPool(5);
+		Böyle olsaydı aynı anda EN FAZLA 5 Thread çalışacaktı
+		Buraya 2 yazılsaydı biri 10 görevi bitirince kuyruktaki 3. thread göreve başlaycaktı.
+		*/
+		pool.execute( new SoccerFan("G.S.", "Rulez!") );
+		pool.execute( new SoccerFan("G.S.", "is the champ!") );
+		pool.execute( new SoccerFan("F.B.", "is no.1!") );
+		pool.execute( new SoccerFan("F.B.", "is the best!") );
+		pool.execute( new Refree("Play nicely!"));
+		pool.shutdown( ); // Elindeki görevler bitince yeni görev ALMA, bitince kapan
+		// Anında kesmez yani
+		System.out.println("Shutdown initiated");
+		while(!pool.isTerminated()); // MAİN'İ DURDURAN BARİYER
+		// Bu satıri tüm görevler bitmeden ekrana bir şey basılmamasını sağlar
+		// Bu satır silinseydi end-begin 0 ms çıkacaktı. Main, thread'leri beklemez
+		System.out.println("Shutdown complete");
+		long end = System.currentTimeMillis();
+		System.out.println(end-begin); // Başlama-Bitiş arası süreyi ms cinsinden gösterecek
+	}
+}
+// ========= PACKAGE'DAKİ FARKLI BİR DOSYA ========== //
+
