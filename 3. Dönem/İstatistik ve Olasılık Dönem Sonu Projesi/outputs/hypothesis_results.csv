@@ -1,0 +1,8 @@
+﻿ID,Test Türü,Yön,H₀,H₁,İstatistik (Elle),İstatistik (Scipy),p-Değeri (Elle),p-Değeri (Scipy),α=0.01,α=0.05,α=0.10
+Q1,Tek Örneklem Ortalama t-Testi,Çift yönlü,H₀: μ = 1600,H₁: μ ≠ 1600,-1.287,-1.287,0.1981,0.1981,Reddedilemez,Reddedilemez,Reddedilemez
+Q2,Tek Örneklem Oran Z-Testi,Tek yönlü (Sağ),"H₀: p ≤ 0,50","H₁: p > 0,50",1.6903,1.6903,0.0455,0.0470,Reddedilemez,RET,RET
+Q3,Bağımsız İki Örneklem Ortalama t-Testi (Welch),Çift yönlü,H₀: μ_dereceli = μ_derecesiz,H₁: μ_dereceli ≠ μ_derecesiz,12.6868,12.6868,<0.0001,<0.0001,RET,RET,RET
+Q4,Bağımsız İki Örneklem Ortalama t-Testi (Welch),Tek yönlü (Sağ),H₀: μ_siyah_galibiyet ≤ μ_beyaz_galibiyet,H₁: μ_siyah_galibiyet > μ_beyaz_galibiyet,6.3238,6.3238,<0.0001,<0.0001,RET,RET,RET
+Q5,Bağımlı İki Örneklem Ortalama t-Testi (Paired t-Test),Çift yönlü,H₀: μ_d = 0  (d = Siyah Oranı − Beyaz Oranı),H₁: μ_d ≠ 0,-4.0147,-4.0147,<0.0001,<0.0001,RET,RET,RET
+Q6,İki Örneklem Oran Z-Testi,Tek yönlü (Sağ),H₀: p_≥2000 ≤ p_<2000,H₁: p_≥2000 > p_<2000,6.1691,6.1691,<0.0001,<0.0001,RET,RET,RET
+Q7,İki Örneklem Oran Z-Testi,Çift yönlü,H₀: p_siyah_süre = p_beyaz_süre,H₁: p_siyah_süre ≠ p_beyaz_süre,2.5437,2.5437,0.0110,0.0110,Reddedilemez,RET,RET

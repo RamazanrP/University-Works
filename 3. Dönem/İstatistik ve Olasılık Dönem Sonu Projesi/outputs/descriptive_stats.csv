@@ -1,0 +1,5 @@
+﻿Değişken,Sütun,n,Ortalama,Medyan (Q2),Varyans,Std. Sapma,Min,Q1,Q3,Max,IQR,Alt Sınır,Üst Sınır,Aykırı Sayısı,Aykırı (%),Çarpıklık,Dağılım
+Beyaz Reyting (Elo),white_rating,19113,1597.3,1567.0,84113.19,290.02,784.0,1401.0,1792.0,2700.0,391.0,814.5,2378.5,130,0.68,0.291,Sağa çarpık
+Siyah Reyting (Elo),black_rating,19113,1590.05,1563.0,84356.38,290.44,789.0,1394.0,1785.0,2723.0,391.0,807.5,2371.5,92,0.48,0.25,Sağa çarpık
+Hamle Sayısı (turns),turns,19113,60.51,55.0,1121.46,33.49,1.0,37.0,79.0,349.0,42.0,-26.0,142.0,412,2.16,0.882,Sağa çarpık
+Açılış Hamle Sayısı (opening_ply),opening_ply,19113,4.82,4.0,7.83,2.8,1.0,3.0,6.0,28.0,3.0,-1.5,10.5,859,4.49,1.348,Sağa çarpık

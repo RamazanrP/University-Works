@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# Veri seti büyük olabilir; Kaggle'dan indirilip data/ içine konur
+data/*.csv
+data/*.zip
